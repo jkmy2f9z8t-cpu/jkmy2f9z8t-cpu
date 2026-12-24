@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Node</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: 'Courier New', monospace; padding: 20px; margin: 0; }
+        h1 { border-bottom: 1px solid #0f0; padding-bottom: 10px; }
+        #chat { height: 60vh; border: 1px solid #0f0; padding: 10px; overflow-y: auto; margin-bottom: 20px; font-size: 14px; }
+        .form-row { display: flex; gap: 10px; }
+        input, button { background: #000; color: #0f0; border: 1px solid #0f0; padding: 10px; font-family: inherit; box-sizing: border-box; }
+        input { flex: 1; min-width: 0; }
+        button { cursor: pointer; }
+        button:hover { background: #0f0; color: #000; }
+    </style>
+</head>
+<body>
+    <h1>Узел связи активен</h1>
+    <div id="chat">
+        <div>&gt; Система загружена...</div>
+        <div>&gt; Ожидание сообщений...</div>
+    </div>
+    <div class="form-row">
+        <input type="text" id="nick" placeholder="Ник" required>
+        <input type="text" id="msg" placeholder="Сообщение" required>
+        <button type="button" onclick="addMsg()">Отправить</button>
+    </div>
+    <script>
+        function addMsg() {
+            var nick = document.getElementById('nick').value.trim();
+            var msg = document.getElementById('msg').value.trim();
+            if (!nick || !msg) return;
+            var chat = document.getElementById('chat');
+            var div = document.createElement('div');
+            var b = document.createElement('b');
+            b.textContent = '[' + nick + ']';
+            div.appendChild(b);
+            div.appendChild(document.createTextNode(' ' + msg));
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+            document.getElementById('msg').value = '';
+        }
+    </script>
+</body>
+</html>
